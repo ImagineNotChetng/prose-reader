@@ -115,6 +115,7 @@ describe(`openBook`, () => {
 
     if (!text) throw new Error(`The manifest has no spine item.`)
 
+    expect(manifest.filename).toBe(`story.txt`)
     expect(manifest.spineItems).toHaveLength(1)
     expect(await (await getResource(text)).text()).toBe(`Once upon a time`)
   })

@@ -66,7 +66,12 @@ const isTextBookFile = ({ file, name }: BookFile) =>
   (name !== undefined && detectMimeTypeFromName(name) === `text/plain`)
 
 const openBookArchive = async (bookFile: BookFile): Promise<Archive> => {
-  if (isTextBookFile(bookFile)) return createArchiveFromText(bookFile.file)
+  if (isTextBookFile(bookFile)) {
+    return createArchiveFromText(bookFile.file, {
+      name: bookFile.name,
+      mimeType: bookFile.file.type || undefined,
+    })
+  }
 
   try {
     return await createArchiveFromZipJs(
