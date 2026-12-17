@@ -1,55 +1,45 @@
 ---
 title: "Streamer in your web app"
-description: "Serve an EPUB from your page's own script with JSZip and getResource, without a server or service worker. An older guide, suited to prototypes."
+description: "Run a Streamer in your page and pass its getResource to the reader, with no server or service worker. openBook of @prose-reader/quickstart does it in one call."
 sidebar:
   label: "Web (dom)"
 ---
 
-:::danger
-This section is old and obsolete. A rewriting will be done in the future. You can still take a look as some of the concepts are still valid.
-:::
+A `Streamer` can run in the page that shows the reader. The page holds the
+book's file, and the reader gets each resource from the streamer through
+`getResource`, with no server and no service worker.
 
-Although not the most recommended usage, you can stream your content directly through your JS app. This can be helpful for kickstart or proof of concept projects. Ideally you may want to move the streamer to a service worker or a server to optimize your streaming process further and have more control.
-
-Here is a basic example that demonstrates how to stream an epub:
+For an EPUB, a CBZ, a zip of images or a text file,
+[`openBook`](/quickstart) of `@prose-reader/quickstart` sets this up in one
+call. Run the streamer yourself when you need more, such as
+[hooks](/learn/streamer/hooks) or another format:
 
 ```typescript
-import { createReader } from "@prose-reader/core";
-import {
-  generateManifestFromArchive,
-  generateResourceFromArchive,
-} from "@prose-reader/streamer";
-import { createArchiveFromJszip } from "@prose-reader/archive-reader/archives/createArchiveFromJszip";
-import JSZip from "jszip";
+import { createArchiveFromZipJs } from "@prose-reader/archive-reader/archives/createArchiveFromZipJs"
+import { createReader } from "@prose-reader/core"
+import { Streamer } from "@prose-reader/streamer"
+import { BlobReader, ZipReader } from "@zip.js/zip.js"
 
-(async () => {
-  const content = await fetch("content.epub");
+const bookFile = await (await fetch("/books/moby-dick.epub")).blob()
 
-  const zip = new JSZip();
-  await zip.loadAsync(await content.blob());
-  
-  // we create the archive from our epub zip container
-  const archive = await createArchiveFromJszip(zip);  
+const streamer = new Streamer({
+  getArchive: async () =>
+    createArchiveFromZipJs(new ZipReader(new BlobReader(bookFile)), {
+      name: "moby-dick.epub",
+    }),
+})
 
-  // the streamer can generate a manifest from various source 
-  // including jszip archive
-  const manifest = await generateManifestFromArchive(archive);
+const manifest = await (await streamer.fetchManifest()).json()
 
-  const reader = createReader({
-    manifest,
-    // By default prose will fetch the resources via http. In our case we don't have
-    // a server or a service worker so we want to serve the resource directly from
-    // this script.
-    getResource: async (item) => {
-      // The streamer will automatically serve the correct resource for each item
-      // provided the correct href and archive.
-      const resource = await generateResourceFromArchive(archive, item.href);
+const reader = createReader({
+  manifest,
+  getResource: (item) => streamer.fetchResource({ resourcePath: item.href }),
+})
 
-      return new Response(resource.body, { ...resource.params, status: 200 });
-    },
-  });
-
-  reader.mount(document.getElementById("app")!);
-})();
+reader.mount(document.getElementById("app")!)
 ```
 
+The streamer closes the archive once the reader has not used it for
+`cleanArchiveAfter`, 5 minutes by default, and opens it again from the file
+when the reader needs it. A [service worker](/learn/streamer/service-worker)
+serves the book off the page's main thread instead.

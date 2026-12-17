@@ -7,7 +7,18 @@ The prose reading engine: render EPUB, comics, PDF and any format you extend it 
 ## Installation
 
 ```shell
-npm install @prose-reader/core @prose-reader/streamer @prose-reader/archive-reader rxjs
+npm install @prose-reader/core @prose-reader/quickstart @zip.js/zip.js rxjs
+```
+
+## Usage
+
+```typescript
+import { createReader } from "@prose-reader/core"
+import { openBook } from "@prose-reader/quickstart"
+
+const reader = createReader(await openBook("/books/accessible_epub_3.epub"))
+
+reader.mount(document.getElementById("app")!)
 ```
 
 ## Documentation
