@@ -476,6 +476,9 @@ importers:
       '@prose-reader/koreader':
         specifier: workspace:*
         version: link:../../packages/koreader
+      '@prose-reader/quickstart':
+        specifier: workspace:*
+        version: link:../../packages/quickstart
       '@prose-reader/react-reader':
         specifier: workspace:*
         version: link:../../packages/react-reader
@@ -491,6 +494,9 @@ importers:
       '@vitejs/plugin-react':
         specifier: ^6.3.1
         version: 6.3.1(@rolldown/plugin-babel@0.3.2(@babel/core@8.1.8)(@babel/runtime@7.29.20)(rolldown@1.5.0)(vite@8.4.4(@types/node@26.6.12)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.0)))(babel-plugin-react-compiler@1.0.0)(vite@8.4.4(@types/node@26.6.12)(sass-embedded@1.109.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.0))
+      '@zip.js/zip.js':
+        specifier: ^2.27.0
+        version: 2.27.0
       jszip:
         specifier: ^3.10.2
         version: 3.10.2

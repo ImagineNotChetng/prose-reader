@@ -4,9 +4,10 @@
  * - `http`: the test app's server streams the book on the page's origin, and
  *   the reader loads each document straight from its url, as it does for an
  *   app streaming from a service worker or a server.
- * - `blob`: the page streams the book itself and hands the reader each
- *   resource as a `Response`, as the getting-started guide sets it up. The
- *   reader loads each document from a blob url and resolves its assets itself.
+ * - `blob`: the page opens the book itself with `openBook`, as the
+ *   getting-started guide does, and hands the reader each resource as a
+ *   `Response`. The reader loads each document from a blob url and resolves
+ *   its assets itself.
  *
  * It belongs to the Playwright project, not to a spec: each project starts its
  * pages with it in `localStorage` (see `playwright.config.ts`). A book renders

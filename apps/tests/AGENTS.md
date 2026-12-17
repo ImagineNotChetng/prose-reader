@@ -42,9 +42,10 @@ ways, and apps use both:
   reader loads each document straight from its url. The server lets the page
   cache each file, as an app's server can, so the frames of a book fetch a
   stylesheet or a font once;
-- from blobs: the page streams it itself and hands the reader each resource as
-  a `Response`, as the getting-started guide does, and the reader loads each
-  document from a blob and resolves its assets itself.
+- from blobs: the page opens it itself with `openBook` of
+  `@prose-reader/quickstart`, as the getting-started guide does, and hands the
+  reader each resource as a `Response`. The reader loads each document from a
+  blob and resolves its assets itself.
 
 The reader has to render and behave the same either way, so every spec runs
 both ways, and no spec asks which. The way belongs to the Playwright project
