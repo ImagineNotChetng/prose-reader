@@ -773,6 +773,25 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0
 
+  packages/quickstart:
+    dependencies:
+      '@prose-reader/archive-reader':
+        specifier: workspace:^
+        version: link:../archive-reader
+      '@prose-reader/shared':
+        specifier: workspace:^
+        version: link:../shared
+      '@prose-reader/streamer':
+        specifier: workspace:^
+        version: link:../streamer
+      rxjs:
+        specifier: ^7.5.5
+        version: 7.8.2
+    devDependencies:
+      '@zip.js/zip.js':
+        specifier: ^2.27.0
+        version: 2.27.0
+
   packages/react-native:
     dependencies:
       '@prose-reader/archive-reader':

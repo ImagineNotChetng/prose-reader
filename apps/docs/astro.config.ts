@@ -76,6 +76,10 @@ export default defineConfig({
           ],
         },
         {
+          label: "Quickstart",
+          items: ["quickstart"],
+        },
+        {
           label: "Learn",
           items: [
             "learn/contract",
